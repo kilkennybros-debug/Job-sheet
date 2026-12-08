@@ -355,7 +355,7 @@
       <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="#1f8a4c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </div>
     <h2 style="margin:0 0 4px;font-size:19px;">Job Sheet Ready</h2>
-    <p style="margin:0;color:var(--muted);font-size:13.5px;" id="confirmSubtitle">Saved on this device and uploading to the office automatically.</p>
+    <p style="margin:0;color:var(--muted);font-size:13.5px;" id="confirmSubtitle">Saved on this device and uploading to the office automatically. You can also email it below.</p>
 
     <div class="note" id="pdfStatus" style="display:none;">Preparing PDF job sheet…</div>
     <div class="note" id="syncStatus" style="display:none;"></div>
@@ -363,6 +363,7 @@
     <div class="stack">
       <button class="btn btn-primary btn-full" id="shareBtn">Share Job Sheet (PDF)</button>
       <button class="btn btn-ghost btn-full" id="downloadSummaryBtn">Download Job Sheet (PDF)</button>
+      <button class="btn btn-navy btn-full" id="mailtoBtn">Email to Office (kilkennybros@bigpond.com)</button>
       <button class="btn btn-ghost btn-full" id="downloadPhotosBtn">Download Photos to Device</button>
       <button class="btn btn-ghost btn-full" id="newJobBtn">Start New Job Sheet</button>
     </div>
@@ -1768,6 +1769,14 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var n,r,i,a,
     } else {
       toast("Sharing not supported on this browser — use Download Job Sheet (PDF) instead");
     }
+  });
+
+  $("mailtoBtn").addEventListener("click", function(){
+    var subject = "Job Sheet - " + (currentData.jobCode || "") + " - " + (currentData.customer || "");
+    var body = "Job sheet for " + (currentData.customer || "-") + " (" + (currentData.jobCode || "-") + ") is attached." +
+      "\n\n(This email app can't auto-attach files — please use \"Download Job Sheet (PDF)\" above first, then attach that file here before sending.)";
+    var url = "mailto:" + encodeURIComponent(OFFICE_EMAIL) + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    window.location.href = url;
   });
 
   $("downloadSummaryBtn").addEventListener("click", function(){
